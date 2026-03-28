@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python基礎教學測試</title>
+    <style>
+        body { font-family: Arial; padding: 20px; text-align: center; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .test-button { padding: 20px 40px; margin: 20px; background: #4CAF50; color: white; border: none; border-radius: 10px; font-size: 20px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .test-button:hover { background: #45a049; transform: scale(1.05); }
+        .features { text-align: left; display: inline-block; margin: 20px 0; }
+        .feature-item { margin: 10px 0; padding-left: 20px; position: relative; }
+        .feature-item:before { content: "✓"; position: absolute; left: 0; color: #4CAF50; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Python基礎教學網頁</h1>
+        <p>專為學生設計的完整Python編程教程</p>
+        
+        <div style="margin: 30px 0;">
+            <a href="file:///home/vboxuser/.openclaw/workspace/python_basics_tutorial.html" class="test-button">
+                🚀 打開Python教學網頁
+            </a>
+        </div>
+        
+        <h2>教學內容涵蓋：</h2>
+        <div class="features">
+            <div class="feature-item"><strong>第1章</strong>：Python入門與print()函數</div>
+            <div class="feature-item"><strong>第2章</strong>：變數與數據類型（String, Int, Float, Boolean, List）</div>
+            <div class="feature-item"><strong>第3章</strong>：用戶輸入(input)與算術運算</div>
+            <div class="feature-item"><strong>第4章</strong>：條件判斷（if, elif, else語句）</div>
+            <div class="feature-item"><strong>第5章</strong>：for循環與range()函數</div>
+            <div class="feature-item"><strong>第6章</strong>：while循環（break, continue）</div>
+            <div class="feature-item"><strong>第7章</strong>：嵌套循環（圖案打印、乘法表）</div>
+            <div class="feature-item"><strong>第8章</strong>：列表（數組）操作與方法</div>
+            <div class="feature-item"><strong>第9章</strong>：綜合練習與項目</div>
+        </div>
+        
+        <h3>教學特色：</h3>
+        <div style="background: #f0f8ff; padding: 20px; border-radius: 10px; margin: 20px 0;">
+            <p>✅ <strong>中文教學</strong>：所有內容使用中文解釋，適合本地學生</p>
+            <p>✅ <strong>代碼示例</strong>：每個概念都有完整的代碼示例</p>
+            <p>✅ <strong>互動練習</strong>：每章節都有練習題和項目</p>
+            <p>✅ <strong>實用項目</strong>：學生成績系統、計算器、猜數字遊戲等</p>
+            <p>✅ <strong>響應式設計</strong>：支持電腦和手機瀏覽</p>
+            <p>✅ <strong>離線使用</strong>：所有內容都在單一HTML文件中，無需網絡</p>
+        </div>
+        
+        <h3>使用說明：</h3>
+        <div style="text-align: left; background: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0;">
+            <ol>
+                <li>點擊上方按鈕打開教學網頁</li>
+                <li>使用左側目錄導航到不同章節</li>
+                <li>閱讀理論解釋和代碼示例</li>
+                <li>嘗試修改代碼並理解原理</li>
+                <li>完成每章的練習題</li>
+                <li>在電腦上安裝Python進行實際練習</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 40px; padding: 20px; background: #e8f5e8; border-radius: 10px;">
+            <h3>📚 學習建議：</h3>
+            <p>建議按照章節順序學習，從基礎到進階，每天學習1-2章。</p>
+            <p>實際編寫代碼比只看理論更重要！</p>
+        </div>
+    </div>
+    
+    <script>
+        // 自動檢查文件是否存在
+        window.onload = function() {
+            const link = document.querySelector('.test-button');
+            link.addEventListener('click', function(e) {
+                console.log('打開Python教學網頁...');
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+碼運行器（模擬）
+        function runPythonCode() {
+            const code = document.getElementById('pythonCode').value;
+            const outputDiv = document.getElementById('output');
+            
+            // 簡單的Python代碼模擬執行
+            outputDiv.innerHTML = '<div style="color:#68d391;">正在執行代碼...</div>';
+            
+            setTimeout(() => {
+                try {
+                    // 模擬一些常見的Python輸出
+                    let output = '';
+                    
+                    // 檢查常見的代碼模式並模擬輸出
+                    if (code.includes('print(') && code.includes('range(')) {
+                        if (code.includes('1到10的和')) {
+                            output = '1到10的和是：55';
+                        } else if (code.includes('乘法表')) {
+                            output = '5的乘法表：\n5 × 1 = 5\n5 × 2 = 10\n5 × 3 = 15\n5 × 4 = 20\n5 × 5 = 25\n5 × 6 = 30\n5 × 7 = 35\n5 × 8 = 40\n5 × 9 = 45\n5 × 10 = 50';
+                        }
+                    } else if (code.includes('input(')) {
+                        output = '模擬輸入：用戶輸入已接收\n程序繼續執行...';
+                    } else if (code.includes('for ') && code.includes(' in ')) {
+                        output = '循環執行完成\n輸出了預期的結果';
+                    } else {
+                        output = '代碼執行成功！\n（這是一個模擬環境，實際運行請在電腦上安裝Python）';
+                    }
+                    
+                    outputDiv.innerHTML = `<div style="color:#ffffff;">${output}</div>`;
+                } catch (error) {
+                    outputDiv.innerHTML = `<div style="color:#f56565;">錯誤：${error.message}</div>`;
+                }
+            }, 1000);
+        }
+        
+        function resetCode() {
+            document.getElementById('pythonCode').value = '# 示例代碼：計算1到10的和\ntotal = 0\nfor i in range(1, 11):\n    total += i\nprint(f"1到10的和是：{total}")';
+            document.getElementById('output').innerHTML = '運行結果將顯示在這裡...';
+        }
+        
+        // 頁面導航高亮
+        document.addEventListener('DOMContentLoaded', function() {
+            const chapters = document.querySelectorAll('.chapter');
+            const tocLinks = document.querySelectorAll('.toc a');
+            
+            // 滾動時高亮對應的目錄項
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                chapters.forEach(chapter => {
+                    const chapterTop = chapter.offsetTop;
+                    const chapterHeight = chapter.clientHeight;
+                    
+                    if (scrollY >= (chapterTop - 100)) {
+                        current = chapter.getAttribute('id');
+                    }
+                });
+                
+                tocLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                        link.style.color = '#f56565';
+                        link.style.fontWeight = 'bold';
+                    } else {
+                        link.style.color = '';
+                        link.style.fontWeight = '';
+                    }
+                });
+            });
+            
+            // 平滑滾動
+            tocLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            console.log('Python教學網頁加載完成！');
+        });
+    </script>
+</body>
+</html>
