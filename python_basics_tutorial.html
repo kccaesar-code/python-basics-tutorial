@@ -1,90 +1,154 @@
-碼運行器（模擬）
-        function runPythonCode() {
-            const code = document.getElementById('pythonCode').value;
-            const outputDiv = document.getElementById('output');
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python基礎教學 - 簡潔版</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; text-align: center; }
+        .chapter { background: #f5f5f5; padding: 20px; margin: 20px 0; border-radius: 10px; }
+        .code { background: #2d2d2d; color: #fff; padding: 15px; border-radius: 5px; font-family: monospace; }
+        .btn { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>Python基礎教學</h1>
+    
+    <div class="chapter">
+        <h2>第1章：print()函數</h2>
+        <p>print()用於輸出文字到屏幕。</p>
+        <div class="code">
+            print("Hello, World!")<br>
+            print("我叫小明")<br>
+            print(10 + 20)
+        </div>
+        <button class="btn" onclick="runExample(1)">運行示例</button>
+        <div id="output1"></div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第2章：變數與數據類型</h2>
+        <p>變數用於存儲數據。</p>
+        <div class="code">
+            name = "張三"    # 字符串<br>
+            age = 15        # 整數<br>
+            height = 1.75   # 浮點數<br>
+            is_student = True  # 布爾值<br>
+            scores = [85, 90, 78]  # 列表
+        </div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第3章：input()函數</h2>
+        <p>input()用於獲取用戶輸入。</p>
+        <div class="code">
+            name = input("請輸入你的名字：")<br>
+            print("你好，" + name + "！")
+        </div>
+        <button class="btn" onclick="runExample(3)">運行示例</button>
+        <div id="output3"></div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第4章：if語句</h2>
+        <p>if語句用於條件判斷。</p>
+        <div class="code">
+            score = 85<br>
+            if score >= 90:<br>
+            &nbsp;&nbsp;print("優秀")<br>
+            elif score >= 60:<br>
+            &nbsp;&nbsp;print("及格")<br>
+            else:<br>
+            &nbsp;&nbsp;print("不及格")
+        </div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第5章：for循環</h2>
+        <p>for循環用於重複執行代碼。</p>
+        <div class="code">
+            for i in range(5):<br>
+            &nbsp;&nbsp;print("第" + str(i) + "次循環")<br><br>
+            for i in range(1, 6):<br>
+            &nbsp;&nbsp;print(i)
+        </div>
+        <button class="btn" onclick="runExample(5)">運行示例</button>
+        <div id="output5"></div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第6章：while循環</h2>
+        <p>while循環在條件為真時重複執行。</p>
+        <div class="code">
+            count = 0<br>
+            while count < 5:<br>
+            &nbsp;&nbsp;print("計數：" + str(count))<br>
+            &nbsp;&nbsp;count = count + 1
+        </div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第7章：列表</h2>
+        <p>列表用於存儲多個值。</p>
+        <div class="code">
+            fruits = ["蘋果", "香蕉", "橙子"]<br>
+            print(fruits[0])  # 輸出：蘋果<br>
+            fruits.append("葡萄")  # 添加元素<br>
+            print(fruits)  # 輸出：['蘋果', '香蕉', '橙子', '葡萄']
+        </div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第8章：函數</h2>
+        <p>函數用於組織代碼。</p>
+        <div class="code">
+            def greet(name):<br>
+            &nbsp;&nbsp;return "你好，" + name<br><br>
+            message = greet("小明")<br>
+            print(message)  # 輸出：你好，小明
+        </div>
+    </div>
+    
+    <div class="chapter">
+        <h2>第9章：綜合練習</h2>
+        <p>學生成績管理系統</p>
+        <div class="code">
+            students = []<br>
+            <br>
+            while True:<br>
+            &nbsp;&nbsp;name = input("輸入學生姓名（輸入quit退出）：")<br>
+            &nbsp;&nbsp;if name == "quit":<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;break<br>
+            &nbsp;&nbsp;score = int(input("輸入成績："))<br>
+            &nbsp;&nbsp;students.append([name, score])<br>
+            <br>
+            print("學生成績列表：")<br>
+            for student in students:<br>
+            &nbsp;&nbsp;print(student[0] + "：" + str(student[1]))
+        </div>
+    </div>
+    
+    <script>
+        function runExample(chapter) {
+            let output = "";
             
-            // 簡單的Python代碼模擬執行
-            outputDiv.innerHTML = '<div style="color:#68d391;">正在執行代碼...</div>';
+            if (chapter === 1) {
+                output = "Hello, World!<br>我叫小明<br>30";
+            } else if (chapter === 3) {
+                let name = prompt("請輸入你的名字：", "小明");
+                output = "你好，" + name + "！";
+            } else if (chapter === 5) {
+                output = "第0次循環<br>第1次循環<br>第2次循環<br>第3次循環<br>第4次循環<br><br>1<br>2<br>3<br>4<br>5";
+            }
             
-            setTimeout(() => {
-                try {
-                    // 模擬一些常見的Python輸出
-                    let output = '';
-                    
-                    // 檢查常見的代碼模式並模擬輸出
-                    if (code.includes('print(') && code.includes('range(')) {
-                        if (code.includes('1到10的和')) {
-                            output = '1到10的和是：55';
-                        } else if (code.includes('乘法表')) {
-                            output = '5的乘法表：\n5 × 1 = 5\n5 × 2 = 10\n5 × 3 = 15\n5 × 4 = 20\n5 × 5 = 25\n5 × 6 = 30\n5 × 7 = 35\n5 × 8 = 40\n5 × 9 = 45\n5 × 10 = 50';
-                        }
-                    } else if (code.includes('input(')) {
-                        output = '模擬輸入：用戶輸入已接收\n程序繼續執行...';
-                    } else if (code.includes('for ') && code.includes(' in ')) {
-                        output = '循環執行完成\n輸出了預期的結果';
-                    } else {
-                        output = '代碼執行成功！\n（這是一個模擬環境，實際運行請在電腦上安裝Python）';
-                    }
-                    
-                    outputDiv.innerHTML = `<div style="color:#ffffff;">${output}</div>`;
-                } catch (error) {
-                    outputDiv.innerHTML = `<div style="color:#f56565;">錯誤：${error.message}</div>`;
-                }
-            }, 1000);
+            document.getElementById("output" + chapter).innerHTML = "<div style='background:#e8f5e8;padding:10px;margin-top:10px;border-radius:5px;'>" + output + "</div>";
         }
         
-        function resetCode() {
-            document.getElementById('pythonCode').value = '# 示例代碼：計算1到10的和\ntotal = 0\nfor i in range(1, 11):\n    total += i\nprint(f"1到10的和是：{total}")';
-            document.getElementById('output').innerHTML = '運行結果將顯示在這裡...';
-        }
-        
-        // 頁面導航高亮
-        document.addEventListener('DOMContentLoaded', function() {
-            const chapters = document.querySelectorAll('.chapter');
-            const tocLinks = document.querySelectorAll('.toc a');
-            
-            // 滾動時高亮對應的目錄項
-            window.addEventListener('scroll', function() {
-                let current = '';
-                
-                chapters.forEach(chapter => {
-                    const chapterTop = chapter.offsetTop;
-                    const chapterHeight = chapter.clientHeight;
-                    
-                    if (scrollY >= (chapterTop - 100)) {
-                        current = chapter.getAttribute('id');
-                    }
-                });
-                
-                tocLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href').substring(1) === current) {
-                        link.classList.add('active');
-                        link.style.color = '#f56565';
-                        link.style.fontWeight = 'bold';
-                    } else {
-                        link.style.color = '';
-                        link.style.fontWeight = '';
-                    }
-                });
-            });
-            
-            // 平滑滾動
-            tocLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href').substring(1);
-                    const targetElement = document.getElementById(targetId);
-                    
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                });
-            });
-            
-            console.log('Python教學網頁加載完成！');
-        });
+        // 頁面加載完成提示
+        window.onload = function() {
+            alert("Python教學網頁已加載完成！\n點擊各章節的按鈕可以運行示例代碼。");
+        };
     </script>
 </body>
 </html>
