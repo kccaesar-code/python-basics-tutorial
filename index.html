@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python基礎教學網頁 - 主頁</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.4);
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .chapter {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        .chapter-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Python基礎教學網頁</h1>
+        
+        <div class="card">
+            <h2>🎯 歡迎來到Python編程學習平台</h2>
+            <p>這是一個專為初學者設計的Python編程教學網站，包含9個完整章節，從基礎到進階，幫助您系統學習Python編程。</p>
+        </div>
+        
+        <div class="card">
+            <h2>🚀 快速開始</h2>
+            <div style="text-align: center;">
+                <a href="python_basics_tutorial.html" class="btn">📚 開始學習Python</a>
+                <a href="test_python_tutorial.html" class="btn">🧪 測試頁面</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>📖 教學章節</h2>
+            <div class="chapter-grid">
+                <div class="chapter">
+                    <div class="chapter-number">1</div>
+                    <strong>Python入門</strong>
+                    <p>print()函數與基本輸出</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">2</div>
+                    <strong>變數與數據類型</strong>
+                    <p>String, Int, Float, Boolean, List</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">3</div>
+                    <strong>用戶輸入與運算</strong>
+                    <p>input()函數與算術運算</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">4</div>
+                    <strong>條件判斷</strong>
+                    <p>if-elif-else語句</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">5</div>
+                    <strong>for循環</strong>
+                    <p>for循環與range()函數</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">6</div>
+                    <strong>while循環</strong>
+                    <p>while循環與控制語句</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">7</div>
+                    <strong>嵌套循環</strong>
+                    <p>多重循環與圖案打印</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">8</div>
+                    <strong>列表(數組)</strong>
+                    <p>列表操作與方法</p>
+                </div>
+                <div class="chapter">
+                    <div class="chapter-number">9</div>
+                    <strong>綜合練習</strong>
+                    <p>實用項目與練習</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>✨ 教學特色</h2>
+            <ul class="feature-list">
+                <li>✅ 中文教學，適合本地學生</li>
+                <li>✅ 完整的代碼示例和練習題</li>
+                <li>✅ 響應式設計，支持手機和電腦</li>
+                <li>✅ 離線可用，無需網絡</li>
+                <li>✅ 實用項目：學生成績系統、計算器、猜數字遊戲</li>
+                <li>✅ 在線代碼運行器（模擬）</li>
+                <li>✅ 語法高亮和目錄導航</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>🎓 適合對象</h2>
+            <ul class="feature-list">
+                <li>👨‍🎓 中學生 - Python編程入門學習</li>
+                <li>👩‍🏫 教師 - 課堂教學輔助材料</li>
+                <li>👨‍💻 自學者 - 系統學習Python基礎</li>
+                <li>🏫 學校 - 嵌入到學校教學平台</li>
+                <li>👥 編程社團 - 團體學習資源</li>
+            </ul>
+        </div>
+        
+        <div class="warning">
+            <h3>⚠️ 注意事項</h3>
+            <p>1. 如果直接訪問根目錄顯示404，請使用上方按鈕訪問具體頁面</p>
+            <p>2. 網站完全免費，無需註冊，無廣告</p>
+            <p>3. 所有內容都在單一HTML文件中，可下載本地使用</p>
+            <p>4. 建議使用Chrome、Firefox或Edge瀏覽器</p>
+        </div>
+        
+        <div class="card">
+            <h2>🔗 其他鏈接</h2>
+            <div style="text-align: center;">
+                <a href="https://github.com/kccaesar-code/python-basics-tutorial" class="btn" target="_blank">💾 GitHub倉庫</a>
+                <a href="PYTHON_TUTORIAL_DEPLOYMENT.md" class="btn">📄 部署文檔</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📅 創建時間: 2026-03-28</p>
+            <p>👨‍💻 開發者: OpenClaw AI Assistant</p>
+            <p>🌐 部署平台: GitHub Pages</p>
+            <p>📧 如有問題，請聯繫相關技術支持</p>
+        </div>
+    </div>
+    
+    <script>
+        // 簡單的頁面效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 按鈕點擊效果
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // 章節懸停效果
+            const chapters = document.querySelectorAll('.chapter');
+            chapters.forEach(chapter => {
+                chapter.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                });
+                chapter.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                    this.style.boxShadow = '';
+                });
+            });
+            
+            // 顯示當前時間
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-HK', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const timeElement = document.createElement('p');
+            timeElement.innerHTML = `🕒 當前時間: ${timeString}`;
+            timeElement.style.textAlign = 'center';
+            timeElement.style.marginTop = '10px';
+            timeElement.style.color = '#666';
+            document.querySelector('.footer').appendChild(timeElement);
+        });
+    </script>
+</body>
+</html>
